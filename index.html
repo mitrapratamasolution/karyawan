@@ -1,0 +1,1091 @@
+<!-- ================= UNTUK KARYAWAN ================= -->
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Absensi Karyawan · Mitra Pratama</title>
+<meta name="theme-color" content="#0b4f9e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Absensi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="claude:search" content="Aplikasi absensi karyawan: absen masuk dan pulang dengan selfie dan lokasi GPS, hitung keterlambatan, dasbor kehadiran, rekap harian dan bulanan, pengajuan izin, serta perhitungan gaji. Tampil bersih dan responsif di HP.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#eef2f8;
+  --card:#fff;
+  --tx:#0f1b2d;
+  --mu:#64748b;
+  --bd:#e2e8f0;
+  --bd-soft:#f1f5f9;
+  --pr:#0b4f9e;
+  --pr2:#1e6bd6;
+  --prt:#fff;
+  --ok:#15803d;
+  --wa:#b45309;
+  --er:#b91c1c;
+  --r:16px;
+  --sh-sm:0 1px 2px rgba(15,27,45,.05);
+  --sh-md:0 2px 8px -4px rgba(15,27,45,.14);
+  --sh-lg:0 8px 24px -12px rgba(15,27,45,.22);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a121c;
+  --card:#131e2a;
+  --tx:#e8eef4;
+  --mu:#8fa3b8;
+  --bd:#243446;
+  --bd-soft:#1a2635;
+  --pr:#60a5fa;
+  --pr2:#93c5fd;
+  --prt:#061a33;
+  --ok:#4ade80;
+  --wa:#fbbf24;
+  --er:#f87171;
+  --sh-sm:0 1px 2px rgba(0,0,0,.35);
+  --sh-md:0 2px 8px -4px rgba(0,0,0,.45);
+  --sh-lg:0 8px 24px -12px rgba(0,0,0,.55);
+}}
+:root[data-theme="dark"]{
+  --bg:#0a121c;--card:#131e2a;--tx:#e8eef4;--mu:#8fa3b8;--bd:#243446;--bd-soft:#1a2635;
+  --pr:#60a5fa;--pr2:#93c5fd;--prt:#061a33;--ok:#4ade80;--wa:#fbbf24;--er:#f87171;
+  --sh-sm:0 1px 2px rgba(0,0,0,.35);--sh-md:0 2px 8px -4px rgba(0,0,0,.45);--sh-lg:0 8px 24px -12px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+}
+h1{font-size:20px;margin:0;font-weight:700}
+h2{font-size:15px;margin:0 0 12px;font-weight:700;letter-spacing:-.2px}
+.w{max-width:560px;margin:0 auto;padding:0 0 88px}
+.c{padding:12px 14px;position:relative;z-index:2}
+.center{text-align:center}
+.mu{color:var(--mu)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- top bar ---------- */
+.ab{
+  position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:10px;
+  padding:9px 14px;
+  background:linear-gradient(135deg,#073b73,#0b4f9e 55%,#1e6bd6);
+  color:#fff;box-shadow:0 1px 12px rgba(7,59,115,.28);
+}
+.ab b{font-size:15px;font-weight:650;letter-spacing:-.2px}
+.sub{font-size:11.5px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{
+  width:34px;height:34px;border-radius:11px;
+  background:rgba(255,255,255,.2);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;flex:none;
+  border:1px solid rgba(255,255,255,.25);overflow:hidden;
+}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.ib{
+  background:rgba(255,255,255,.15);border:0;color:#fff;
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:14px;flex:none;transition:background .15s;
+}
+.ib:hover{background:rgba(255,255,255,.28)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;text-align:center;color:#fff;
+  padding:14px 20px 78px;
+  background:linear-gradient(160deg,#073b73 0%,#0b4f9e 55%,#1e6bd6 100%);
+  border-radius:0 0 24px 24px;
+}
+.hero::before{content:'';position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.09);right:-60px;top:-70px}
+.hero::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07);left:-40px;bottom:-50px}
+.hero>*{position:relative;z-index:1}
+.hero.sm{padding:12px 20px 68px}
+.hero.lg{padding:28px 20px 80px}
+.hero .big{font-size:36px;font-weight:300;letter-spacing:1.2px;margin:0 0 6px;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.14)}
+.hd{opacity:.88;font-size:12.5px;letter-spacing:.2px}
+.chip{
+  display:inline-block;background:rgba(255,255,255,.17);
+  border:1px solid rgba(255,255,255,.24);
+  padding:4px 13px;border-radius:999px;font-size:12px;
+  backdrop-filter:blur(6px);
+}
+.logo{
+  width:60px;height:60px;margin:0 auto;border-radius:20px;background:#fff;
+  border:1px solid rgba(255,255,255,.5);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+.logo img{width:46px;height:46px;object-fit:contain;display:block}
+
+/* ---------- absen circle ---------- */
+.cb{
+  --rc:rgba(30,107,214,.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  width:118px;height:118px;margin:-60px auto 12px;border-radius:50%;
+  border:5px solid var(--bg);
+  background:linear-gradient(145deg,#1e6bd6,#0b4f9e);
+  color:#fff;font-weight:700;font-size:11px;letter-spacing:.6px;
+  box-shadow:0 12px 28px rgba(11,79,158,.4);cursor:pointer;
+  position:relative;animation:rg 2.4s infinite;transition:transform .15s;
+}
+.cb.out{background:linear-gradient(145deg,#f59e0b,#d97706);box-shadow:0 12px 28px rgba(217,119,6,.4);--rc:rgba(245,158,11,.55)}
+.cb:disabled{background:linear-gradient(145deg,#9aa8b8,#7c8b9d);color:#eef3f2;box-shadow:none;animation:none;cursor:default}
+.cb svg.svg-inline--fa{width:28px;height:28px}
+.cb:active{transform:scale(.96)}
+@keyframes rg{0%{box-shadow:0 12px 28px rgba(0,0,0,.18),0 0 0 0 var(--rc)}100%{box-shadow:0 12px 28px rgba(0,0,0,.18),0 0 0 28px transparent}}
+
+/* ---------- cards ---------- */
+.card,.st,.li,.tile{
+  background:var(--card);border-radius:var(--r);
+  box-shadow:var(--sh-sm),var(--sh-md);
+  border:1px solid color-mix(in srgb,var(--bd) 55%,transparent);
+}
+.card{padding:14px 15px;margin-bottom:10px}
+.card .chd{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--bd-soft)}
+.card .chd i{color:var(--pr);font-size:13.5px;opacity:.9}
+.card .chd h2{margin:0}
+.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile small{font-size:11px}
+.st{padding:9px 12px;border-left:3px solid var(--pr)}
+.st b{display:block;font-size:19px}
+.st span{color:var(--mu);font-size:11.5px}
+.sh{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:14px 4px 7px;font-weight:700;font-size:13px;
+}
+.em{text-align:center;color:var(--mu);padding:24px 14px;font-size:13px}
+.em i{font-size:22px;opacity:.4;display:block;margin-bottom:6px}
+.em p{margin:0}
+
+/* ---------- stat colors ---------- */
+.Hadir{color:var(--ok)}
+.Terlambat,.Izin,.Belum{color:var(--wa)}
+.Alpa{color:var(--er)}
+.Sakit,.Cuti,.Libur{color:var(--mu)}
+.tg{
+  display:inline-block;padding:2px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:700;letter-spacing:.2px;border:0;
+  background:color-mix(in srgb,currentColor 13%,transparent);
+}
+
+/* ---------- dashboard ---------- */
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-38px 12px 0;position:relative}
+.sc{
+  border-radius:14px;padding:10px 12px;color:#fff;
+  display:flex;flex-direction:column;gap:1px;
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.4);
+}
+.sc svg.svg-inline--fa{width:15px;height:15px;opacity:.92;margin-bottom:0}
+.sc b{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sc span{font-size:11px;opacity:.92}
+.s1{background:linear-gradient(135deg,#059669,#34d399)}
+.s2{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.s3{background:linear-gradient(135deg,#475569,#94a3b8)}
+.s4{background:linear-gradient(135deg,#dc2626,#f87171)}
+
+/* ---------- list rows ---------- */
+.li{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:7px}
+.av2{
+  width:34px;height:34px;border-radius:11px;color:#fff;
+  font-weight:700;font-size:14px;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  overflow:hidden;
+}
+.av2 img{width:100%;height:100%;object-fit:cover;display:block}
+.m{flex:1;min-width:0}
+.m b{display:block;font-size:13.5px;letter-spacing:-.1px}
+.m span{font-size:11.5px}
+.r{text-align:right;flex:none}
+.dt{
+  width:40px;height:44px;border-radius:12px;
+  background:color-mix(in srgb,var(--pr) 14%,transparent);
+  color:var(--pr);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;flex:none;
+}
+.dt b{font-size:16px;line-height:1}
+.dt span{font-size:9.5px;font-weight:600}
+
+/* ---------- totals & charts ---------- */
+.tot{
+  background:linear-gradient(135deg,#073b73,#1e6bd6);color:#fff;
+  border-radius:14px;padding:12px 14px;margin-bottom:10px;
+  display:flex;flex-direction:column;gap:2px;
+  box-shadow:0 12px 24px -14px rgba(11,79,158,.9);
+}
+.tot b{font-size:21px;font-variant-numeric:tabular-nums}
+.tot span{opacity:.87;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}
+.chips span{
+  font-size:10.5px;padding:3px 8px;border-radius:999px;font-weight:650;
+  background:color-mix(in srgb,currentColor 13%,transparent);
+}
+.ln{
+  display:flex;justify-content:space-between;font-size:12.5px;
+  padding:5px 0;border-top:1px dashed var(--bd);
+}
+.bars{display:flex;gap:6px;align-items:flex-end;height:84px;padding-top:6px}
+.bars div{flex:1;text-align:center;font-size:10.5px;color:var(--mu)}
+.bars i{
+  display:block;background:linear-gradient(180deg,#2b7de9,#0b4f9e);
+  border-radius:6px 6px 0 0;min-height:3px;transition:height .3s;
+}
+
+/* ---------- forms ---------- */
+.f{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:4px}
+.f>div{display:flex;flex-direction:column;gap:5px}
+.f>div>label{margin:0}
+
+label{
+  display:flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:650;color:var(--mu);
+  margin:12px 0 5px 2px;letter-spacing:.3px;
+}
+label i,label svg{color:var(--pr);font-size:11px;opacity:.9;margin:0}
+
+input,select,textarea{
+  width:100%;min-height:44px;padding:0 13px;
+  border:1.5px solid var(--bd);border-radius:12px;
+  background:var(--bg);color:var(--tx);
+  font:inherit;font-size:16px;outline:0;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+textarea{padding:10px 13px;min-height:78px;line-height:1.45}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--pr) 45%,var(--bd))}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--pr);background:var(--card);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--pr) 17%,transparent);
+}
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:.65}
+select{
+  padding-right:40px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:14px;
+}
+select option{color:#0f172a;background:#fff}
+input[type=date],input[type=time],input[type=month]{padding-right:12px}
+input[type=checkbox]{
+  width:20px!important;height:20px;min-height:0;padding:0;
+  border-radius:6px;accent-color:var(--pr);
+  -webkit-appearance:auto;appearance:auto;flex:none;
+}
+input[type=file]{padding:6px 8px;min-height:0;font-size:13px}
+input[type=file]::file-selector-button{
+  border:0;background:var(--pr);color:var(--prt);
+  padding:6px 11px;border-radius:8px;margin-right:12px;
+  font-weight:650;cursor:pointer;
+}
+.chk{
+  display:flex;gap:9px;align-items:center;
+  color:var(--tx);font-size:13px;font-weight:500;letter-spacing:0;
+  margin:10px 0 0;padding:10px 12px;
+  border:1.5px solid var(--bd);border-radius:12px;
+  cursor:pointer;transition:border-color .15s,background .15s;
+  background:var(--bg);
+}
+.chk:hover{border-color:color-mix(in srgb,var(--pr) 45%,var(--bd))}
+.seg{
+  display:flex;background:color-mix(in srgb,var(--bd) 55%,transparent);
+  border-radius:999px;padding:3px;margin-bottom:4px;
+}
+.seg button{
+  flex:1;border:0;background:none;color:var(--mu);
+  padding:8px;border-radius:999px;cursor:pointer;
+  font-size:13px;font-weight:600;transition:background .18s,color .18s;
+}
+.seg button.on{
+  background:var(--pr);color:var(--prt);
+  box-shadow:0 3px 10px -4px color-mix(in srgb,var(--pr) 80%,transparent);
+}
+
+/* ---------- buttons ---------- */
+button.b,.b{
+  background:var(--pr);color:var(--prt);border:0;
+  border-radius:999px;padding:10px 18px;cursor:pointer;
+  font-size:13px;font-weight:650;
+  transition:transform .12s,filter .15s;
+}
+.b:hover{filter:brightness(1.06)}
+button.s{background:transparent;color:var(--tx);border:1.5px solid var(--bd)}
+button.s:hover{border-color:var(--pr);color:var(--pr)}
+button.d{background:var(--er);color:#fff}
+button.sm{padding:6px 11px;font-size:12px}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.fpb{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:16px;border:0;border-radius:18px;
+  background:linear-gradient(135deg,#073b73,#1e6bd6);color:#fff;
+  font:700 14.5px inherit;cursor:pointer;
+  box-shadow:0 10px 22px -10px rgba(11,79,158,.9);
+  animation:pl 2.4s ease-in-out infinite;margin-bottom:6px;
+}
+.fpb svg.svg-inline--fa{width:36px;height:36px}
+div.fpb{width:78px;height:78px;border-radius:50%;padding:0;margin:0 auto 12px}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+.fab{
+  position:fixed;right:max(18px,calc(50vw - 262px));
+  bottom:calc(76px + env(safe-area-inset-bottom,0px));
+  width:50px;height:50px;border-radius:16px;border:0;
+  background:linear-gradient(135deg,#073b73,#1e6bd6);
+  color:#fff;font-size:19px;
+  box-shadow:0 10px 20px -8px rgba(11,79,158,.8);
+  cursor:pointer;z-index:14;transition:transform .15s;
+}
+.fab:active{transform:scale(.94)}
+
+/* ---------- bottom nav ---------- */
+.bn{
+  position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;z-index:15;
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--bd);
+  display:flex;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));
+}
+.bn button{
+  flex:1;background:none;border:0;color:var(--mu);
+  display:flex;flex-direction:column;align-items:center;
+  gap:1px;font-size:10px;font-weight:600;
+  padding:2px 0;cursor:pointer;transition:color .18s;
+}
+.bn .ic{
+  padding:3px 14px;border-radius:12px;
+  display:flex;font-size:15px;transition:background .2s,color .2s;
+}
+.bn button.on{color:var(--tx)}
+.bn button.on .ic{
+  background:color-mix(in srgb,var(--pr) 22%,transparent);
+  color:var(--pr);
+}
+
+/* ---------- modal, toast, misc ---------- */
+#md{
+  position:fixed;inset:0;background:rgba(0,0,0,.62);
+  backdrop-filter:blur(3px);display:none;
+  align-items:flex-end;justify-content:center;z-index:20;
+}
+#md>div{
+  background:var(--card);border-radius:22px 22px 0 0;
+  max-width:520px;width:100%;margin:0 auto;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));
+  animation:up .3s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes up{from{transform:translateY(100%)}}
+video,#md img{width:100%;border-radius:14px;background:#000;transform:scaleX(-1)}
+#md img{transform:none}
+#tt{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);background:#0b1524;color:#fff;
+  padding:10px 16px;border-radius:11px;display:none;z-index:30;
+  max-width:90%;font-size:12.5px;
+  box-shadow:0 12px 26px -10px rgba(0,0,0,.7);animation:fi .2s;
+}
+.th{
+  width:28px;height:28px;border-radius:7px;object-fit:cover;
+  cursor:pointer;vertical-align:middle;margin-right:4px;
+  border:1px solid var(--bd);
+}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mu);font-weight:650;font-size:11.5px}
+.fi{animation:fi .26s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+svg.svg-inline--fa{height:1em;vertical-align:-.125em}
+.boot{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:80vh;gap:16px;text-align:center;padding:24px;
+}
+.spin{
+  width:36px;height:36px;border-radius:50%;
+  border:3px solid var(--bd);border-top-color:var(--pr);
+  animation:sp .8s linear infinite;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pf{display:flex;align-items:center;gap:14px}
+.pf .av2{width:56px;height:56px;flex:none;font-size:21px}
+svg.ico{width:1em;height:1em;vertical-align:-.15em;flex:none}
+.fab{width:auto!important;height:46px!important;padding:0 18px!important;border-radius:999px!important;display:flex!important;align-items:center;gap:7px;font-size:14px!important;font-weight:700}
+.fab svg.ico{width:18px;height:18px}
+
+/* ===== NAVBAR LEBIH BESAR ===== */
+.w{padding-bottom:92px}
+.bn{padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}
+.bn button{font-size:11px;gap:2px;padding:1px 0}
+.bn .ic{padding:4px 18px;font-size:19px;border-radius:14px}
+.fab{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" defer></script>
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW gagal',e)));
+}
+</script>
+</head>
+<body><div class="w" id="app"></div><div id="md"></div><div id="tt"></div>
+<script>
+const K='absensi_v1';
+const $=i=>document.getElementById(i);
+const MODE='k'; /* k = halaman karyawan, a = halaman admin */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const mins=t=>{const a=t.split(':');return +a[0]*60+ +a[1]};
+const fm=m=>m?(m>=60?Math.floor(m/60)+'j ':'')+pad(m%60)+'m':'-';
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const bulanLabel=m=>{try{return new Date(m+'-01T00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}catch(e){return m}};
+const PIN_ADMIN0='1234',PIN_EMP0='0000';
+const seed=()=>({cfg:{masuk:'08:00',pulang:'17:00',toler:5,denda:1000,lat:'',lng:'',radius:100,wajib:false,pinAdmin:'1234'},
+emp:[{id:'e1',name:'Budi Santoso',jab:'Staf',pin:'0000',pokok:3000000,tunj:500000},{id:'e2',name:'Siti Aminah',jab:'Admin',pin:'0000',pokok:3200000,tunj:400000}],att:[],leave:[]});
+let db;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}if(!db||!db.cfg)db=seed();
+function save(){if(window.fbSync)window.fbSync()}
+let READY=false,FBERR='';
+window.siap=new Promise(r=>window.siapOK=r);
+['input','change'].forEach(n=>document.addEventListener(n,e=>{if(e.target.dataset)e.target.dataset.dirty=1}));
+function refresh(){
+  if(S.user&&S.user.role==='k'&&!db.emp.find(e=>e.id===S.user.id)){S.user=null;sesClear()}
+  const keep=[...document.querySelectorAll('#app [data-dirty][id]')].filter(e=>e.type!=='file').map(e=>[e.id,e.type==='checkbox'?e.checked:e.value,e.type==='checkbox']);
+  const f=document.activeElement&&document.activeElement.id;
+  render();
+  keep.forEach(([id,v,cb])=>{const e=$(id);if(!e)return;if(cb)e.checked=v;else e.value=v;e.dataset.dirty=1});
+  if($('lr'))loginRole();
+  if(f&&$(f))$(f).focus();
+}
+setTimeout(()=>{if(!READY){FBERR=FBERR||'Belum tersambung. Periksa koneksi internet lalu muat ulang halaman.';render()}},15000);
+function toast(m){const t=$('tt');t.textContent=m;t.style.display='block';clearTimeout(toast.x);toast.x=setTimeout(()=>t.style.display='none',3200)}
+const nowD=()=>new Date();
+const S={user:null,tab:'',sub:'h',date:ymd(nowD()),month:ymd(nowD()).slice(0,7),edit:null};
+const emp=id=>db.emp.find(e=>e.id===id)||{name:'(dihapus)'};
+const isWork=d=>new Date(d+'T00:00').getDay()!==0;
+
+function leaveOn(id,d){return db.leave.find(l=>l.emp===id&&l.status==='disetujui'&&l.from<=d&&d<=l.to)}
+function statusOf(id,d){
+  const a=db.att.find(x=>x.emp===id&&x.date===d);
+  if(a)return{s:a.late>0?'Terlambat':'Hadir',a};
+  const l=leaveOn(id,d);if(l)return{s:l.type};
+  const t=ymd(nowD());
+  if(!isWork(d))return{s:'Libur'};
+  if(d<t)return{s:'Alpa'};
+  return{s:d===t?'Belum':'-'};
+}
+function payroll(id,month){
+  const e=emp(id),t=ymd(nowD());const [y,m]=month.split('-').map(Number);const N=new Date(y,m,0).getDate();
+  let W=0,hadir=0,telat=0,mt=0,izin=0,izinP=0,alpa=0;
+  for(let i=1;i<=N;i++){
+    const d=month+'-'+pad(i);if(!isWork(d))continue;W++;
+    const a=db.att.find(x=>x.emp===id&&x.date===d);
+    if(a){hadir++;if(a.late>0)telat++;mt+=(a.late||0)+(a.early||0);continue}
+    const l=leaveOn(id,d);
+    if(l){if(l.type==='Izin')izinP++;else izin++;continue}
+    if(d<t)alpa++;
+  }
+  const harian=W?(e.pokok||0)/W:0;
+  const potTelat=mt*db.cfg.denda,potHari=(alpa+izinP)*harian;
+  const kotor=(e.pokok||0)+(e.tunj||0);
+  return{e,W,hadir,telat,mt,izin,izinP,alpa,kotor,potTelat,potHari,net:Math.max(0,kotor-potTelat-potHari)};
+}
+
+/* ===== lokasi & kamera ===== */
+function gps(){return new Promise(r=>{if(!navigator.geolocation)return r(null);
+  navigator.geolocation.getCurrentPosition(p=>r({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy)}),()=>r(null),{enableHighAccuracy:true,timeout:12000,maximumAge:0})})}
+function dist(a,b,c,d){const R=6371000,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b);const x=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function shrink(src,w,h){const c=document.createElement('canvas'),r=220/w;c.width=220;c.height=Math.round(h*r);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.55)}
+let stream=null,gp=null,jenis='';
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function closeMd(){stopCam();$('md').style.display='none'}
+function showImg(s){$('md').innerHTML='<div><img src="'+s+'"><p style="text-align:center;margin:14px 0 0"><button class="b" onclick="closeMd()">Tutup</button></p></div>';$('md').style.display='flex'}
+async function mulai(j){
+  jenis=j;gp=null;
+  const id=S.user.id,d=ymd(nowD()),a=db.att.find(x=>x.emp===id&&x.date===d);
+  if(leaveOn(id,d))return toast('Hari ini Anda sedang izin/cuti');
+  if(j==='in'&&a)return toast('Anda sudah absen masuk hari ini');
+  if(j==='out'&&!a)return toast('Belum absen masuk');
+  if(j==='out'&&a.out)return toast('Anda sudah absen pulang');
+  const fm0=fpGet();
+  if(fm0[id]){try{await fpVerif([fm0[id]])}catch(e){return toast('Verifikasi sidik jari gagal')}}
+  else if(db.cfg.wajibFp&&FPS)return toast('Daftarkan sidik jari dulu di bawah layar Absen');
+  $('md').innerHTML='<div><h2>Absen '+(j==='in'?'Masuk':'Pulang')+'</h2><video id="vd" autoplay playsinline muted></video><p class="mu center" id="gs" style="font-size:13px">Mencari lokasi GPS...</p><div class="row"><button class="b" id="sn" onclick="ambil()"><i class="fas fa-camera"></i> Ambil selfie &amp; kirim</button><button class="b s" onclick="closeMd()">Batal</button></div><label>Atau pilih foto dari kamera</label><input type="file" accept="image/*" capture="user" onchange="fileFoto(this)"></div>';
+  $('md').style.display='flex';
+  gps().then(p=>{gp=p;const el=$('gs');if(el)el.textContent=p?'Lokasi: '+p.lat+', '+p.lng+' (±'+p.acc+' m)':'Lokasi tidak tersedia'});
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('vd').srcObject=stream}catch(e){const v=$('vd');if(v)v.outerHTML='<p class="mu">Kamera tidak bisa diakses, gunakan pilihan foto di bawah.</p>';const s=$('sn');if(s)s.style.display='none'}
+}
+async function ambil(){const v=$('vd');if(!v||!v.videoWidth)return toast('Kamera belum siap');kirim(shrink(v,v.videoWidth,v.videoHeight))}
+function fileFoto(inp){const f=inp.files[0];if(!f)return;const im=new Image();im.onload=()=>kirim(shrink(im,im.width,im.height));im.src=URL.createObjectURL(f)}
+async function kirim(foto){
+  stopCam();
+  $('md').innerHTML='<div><p class="center mu">Memproses lokasi...</p></div>';
+  const p=await gps();const c=db.cfg;
+  if(c.wajib&&c.lat!==''&&c.lng!==''){
+    if(!p){$('md').style.display='none';return toast('Lokasi GPS wajib aktif untuk absen')}
+    const jr=dist(p.lat,p.lng,+c.lat,+c.lng);
+    if(jr>+c.radius){$('md').style.display='none';return toast('Di luar radius kantor ('+Math.round(jr)+' m)')}
+  }
+  const id=S.user.id,now=nowD(),d=ymd(now),t=hm(now);
+  const lt=mins(t)-mins(c.masuk),telat=jenis==='in'&&lt>+c.toler?lt:0,awal=jenis==='out'?Math.max(0,mins(c.pulang)-mins(t)):0;
+  if(WORKER_URL){
+    $('md').innerHTML='<div><p class="center mu">Mengirim foto...</p></div>';
+    foto=await unggahFoto(foto,{nama:emp(id).name,jenis,tanggal:d,jam:t,telat,awal,lat:p?p.lat:null,lng:p?p.lng:null,akurasi:p?p.acc:null});
+  }
+  if(jenis==='in'){
+    db.att.push({id:uid(),emp:id,date:d,in:t,late:telat,inFoto:foto,inLoc:p});
+  }else{
+    const a=db.att.find(x=>x.emp===id&&x.date===d);
+    a.out=t;a.early=awal;a.outFoto=foto;a.outLoc=p;
+  }
+  save();closeMd();toast('Absen '+(jenis==='in'?'masuk':'pulang')+' tercatat '+t);render();
+}
+
+/* ===== brand & login ===== */
+const ICO={'fa-table-columns':'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+'fa-clock':'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+'fa-clock-rotate-left':'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+'fa-list-check':'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+'fa-calendar-check':'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+'fa-users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+'fa-sliders':'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>','fa-plus':'<path d="M12 5v14M5 12h14"/>','fa-pen':'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+'fa-trash':'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',
+'fa-key':'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 10.3-10.3M16 7l3 3"/>',
+'fa-right-from-bracket':'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
+const ic=c=>ICO[c]?'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[c]+'</svg>':'<i class="fas '+c+'"></i>';
+const IC={dash:'fa-table-columns',clock:'fa-clock',hist:'fa-clock-rotate-left',rekap:'fa-list-check',izin:'fa-calendar-check',emp:'fa-users',cfg:'fa-sliders',out:'fa-right-from-bracket',in:'fa-right-to-bracket'};
+function loginView(){
+  return '<div class="hero lg"><div class="logo"><img src="logo.png" alt="Logo Mitra Pratama"></div>'
+  +'<h1 style="color:#fff;margin-top:14px;font-size:22px;letter-spacing:.4px">Mitra Pratama</h1>'
+  +'<div class="hd" style="letter-spacing:3px;font-size:10.5px;font-weight:700;opacity:.72;margin-top:1px">SOLUTION</div>'
+  +'<div class="hd" style="margin-top:14px;opacity:.9">'+(MODE==='a'?'Panel Admin · Kelola Absensi':'Absensi Karyawan · Selfie &amp; GPS')+'</div></div>'
+  +'<div class="c fi" style="margin-top:-52px"><div class="card">'+fpBtn()
+  +'<select id="lr" style="display:none"><option value="'+MODE+'"></option></select>'
+  +'<div id="lk"'+(MODE==='a'?' style="display:none"':'')+'><label>Nama</label><input id="ln" list="nl" autocomplete="off" placeholder="Ketik nama Anda"><datalist id="nl">'+db.emp.map(e=>'<option value="'+esc(e.name)+'">').join('')+'</datalist></div>'
+  +'<label>PIN</label><input id="lp" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN" onkeydown="if(event.key===\'Enter\')login()">'
+  +'<p style="margin:18px 0 0"><button class="b" onclick="login()" style="width:100%">Masuk</button></p>'
+  +'<p class="mu center" style="font-size:12px;margin:14px 0 0">'+(MODE==='a'?'Halaman ini khusus admin kantor.':'PIN dibuat oleh admin. Lupa PIN? Hubungi admin kantor.')+'</p>'
+  +'</div></div>';
+}
+function setRole(r){const s=$('lr');if(s)s.value=r;loginRole()}
+function loginRole(){
+  const r=$('lr').value;
+  $('lk').style.display=r==='k'?'':'none';
+  document.querySelectorAll('#lrSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
+}
+function login(){
+  const r=$('lr').value,p=$('lp').value;
+  if(r==='a'){if(p!==String(db.cfg.pinAdmin))return toast('PIN admin salah');S.user={role:'admin'};S.tab='dash';setTimeout(cekPin,300)}
+  else{const nm=$('ln').value.trim().toLowerCase(),e=db.emp.find(x=>x.name.trim().toLowerCase()===nm);
+    if(!nm)return toast('Ketik nama Anda dulu');
+    if(!e)return toast('Nama tidak ditemukan, cek ejaan atau hubungi admin');
+    if(!e.pin||p!==String(e.pin))return toast('PIN salah');
+    S.user={role:'k',id:e.id};S.tab='absen';setTimeout(offerFp,500)}
+  sesSave();
+  try{render()}catch(err){console.error(err);toast('Gagal membuka halaman: '+err.message)}
+}
+const SESK='mp_sesi_'+MODE;
+function sesSave(){try{localStorage.setItem(SESK,JSON.stringify(S.user))}catch(e){}}
+function sesClear(){try{localStorage.removeItem(SESK)}catch(e){}}
+function sesLoad(){try{const x=JSON.parse(localStorage.getItem(SESK));
+  if(MODE==='a'&&x&&x.role==='admin')return{role:'admin'};
+  if(MODE==='k'&&x&&x.role==='k'&&db.emp.find(e=>e.id===x.id))return{role:'k',id:x.id}}catch(e){}return null}
+function logout(){
+  if(!logout.c){logout.c=1;setTimeout(()=>{logout.c=0},3000);return toast('Tekan tombol Keluar sekali lagi untuk keluar')}
+  logout.c=0;S.user=null;sesClear();render();
+}
+
+/* ===== ganti PIN ===== */
+function pinSaatIni(){return S.user.role==='admin'?String(db.cfg.pinAdmin):String((db.emp.find(x=>x.id===S.user.id)||{}).pin||'')}
+function cekPin(){
+  if(!S.user||S.user.role!=='admin')return false;
+  const awal=S.user.role==='admin'?PIN_ADMIN0:PIN_EMP0;
+  if(pinSaatIni()!==awal)return false;
+  gantiPin(true);return true;
+}
+function gantiPin(wajib){
+  $('md').innerHTML='<div><h2>'+(wajib?'Buat PIN baru':'Ganti PIN')+'</h2>'
+  +'<p class="mu" style="font-size:13.5px;margin-top:0">'+(wajib?'Anda masih memakai PIN awal. Buat PIN sendiri agar akun aman.':'Masukkan PIN baru Anda.')+'</p>'
+  +'<label>PIN baru (4-6 angka)</label><input id="np1" type="password" inputmode="numeric" maxlength="6" autocomplete="off">'
+  +'<label>Ulangi PIN baru</label><input id="np2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key===\'Enter\')simpanPin('+(wajib?1:0)+')">'
+  +'<div class="row" style="margin-top:18px"><button class="b" onclick="simpanPin('+(wajib?1:0)+')">Simpan PIN</button>'
+  +(wajib?'':'<button class="b s" onclick="closeMd()">Batal</button>')+'</div></div>';
+  $('md').style.display='flex';setTimeout(()=>{const i=$('np1');if(i)i.focus()},100);
+}
+function simpanPin(wajib){
+  const a=$('np1').value.trim(),b=$('np2').value.trim(),adm=S.user.role==='admin';
+  if(!/^\d{4,6}$/.test(a))return toast('PIN harus 4 sampai 6 angka');
+  if(a===(adm?PIN_ADMIN0:PIN_EMP0))return toast('PIN tidak boleh sama dengan PIN awal');
+  if(a!==b)return toast('Kedua PIN tidak sama');
+  if(adm)db.cfg.pinAdmin=a;else db.emp.find(x=>x.id===S.user.id).pin=a;
+  save();closeMd();toast('PIN berhasil disimpan');render();
+  if(!adm&&wajib)setTimeout(offerFp,400);
+}
+function acakPinEmp(){$('eP').value=String(Math.floor(Math.random()*9000)+1000);toast('PIN dibuat. Tekan Simpan untuk menyimpan')}
+
+/* ===== tampilan ===== */
+function tag(s){return '<span class="tg '+s+'">'+s+'</span>'}
+/* ===== FOTO & NOTIFIKASI VIA CLOUDFLARE WORKER + TELEGRAM ===== */
+/* Isi dengan alamat Worker Anda, contoh: 'https://absensi-img.namaanda.workers.dev'
+   Kosongkan ('') untuk menyimpan foto langsung di Firebase seperti sebelumnya. */
+const WORKER_URL='https://absensi-img.astrob379.workers.dev';
+const fotoSrc=s=>String(s||'').startsWith('tg:')?WORKER_URL+'/img/'+encodeURIComponent(String(s).slice(3)):s;
+const dataUrlKeBlob=u=>{const m=/^data:([^;]+);base64,(.+)$/.exec(u||'');if(!m)return null;const b=atob(m[2]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m[1]})};
+async function tokenFb(){try{return window.fbToken?await window.fbToken():null}catch(e){return null}}
+async function unggahFoto(dataUrl,info){
+  if(!WORKER_URL||!dataUrl)return dataUrl;
+  const blob=dataUrlKeBlob(dataUrl),tok=await tokenFb();
+  if(!blob||!tok)return dataUrl;                       /* belum login ke Firebase: simpan di Firebase saja */
+  const fd=new FormData();fd.append('file',blob,'selfie.jpg');
+  for(const k in info)if(info[k]!==null&&info[k]!==undefined)fd.append(k,info[k]);
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
+  try{
+    const r=await fetch(WORKER_URL+'/upload/absen',{method:'POST',headers:{Authorization:'Bearer '+tok},body:fd,signal:ctl.signal});
+    const j=await r.json();
+    if(r.ok&&j.file_id)return 'tg:'+j.file_id;
+    console.warn('Unggah foto ditolak',j);
+  }catch(e){console.warn('Unggah foto gagal',e)}
+  finally{clearTimeout(tm)}
+  return dataUrl; /* cadangan: foto tetap tersimpan di Firebase */
+}
+async function kirimNotif(teks){
+  if(!WORKER_URL)return;
+  try{const tok=await tokenFb();if(!tok)return;
+    fetch(WORKER_URL+'/notif',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({teks}),keepalive:true}).catch(()=>{})}catch(e){}
+}
+function th(s){return s?'<img class="th" src="'+esc(fotoSrc(s))+'" onclick="showImg(this.src)">':''}
+function loc(l){return l?'<a href="https://maps.google.com/?q='+l.lat+','+l.lng+'" target="_blank" rel="noopener"><i class="fas fa-location-dot"></i> Peta</a>':'-'}
+function vAbsen(){
+ const id=S.user.id,d=ymd(nowD()),a=db.att.find(x=>x.emp===id&&x.date===d),e=emp(id),c=db.cfg,st=statusOf(id,d).s;
+ let bt,onc='',dis='',cls='';
+ if(leaveOn(id,d)){bt='SEDANG '+st.toUpperCase();dis=' disabled'}
+ else if(!a){bt='ABSEN MASUK';onc="mulai('in')"}
+ else if(!a.out){bt='ABSEN PULANG';onc="mulai('out')";cls=' out'}
+ else{bt='SELESAI';dis=' disabled'}
+ return '<div class="hero" style="padding:12px 20px 80px">'
+ +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">'
+ +'<div class="av">'+isiAv(e.name,e.foto)+'</div>'
+ +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Absen</b>'
+ +'<div class="sub">'+esc(e.name)+'</div></div>'
+ +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
+ +'<div class="hd" id="tgl"></div><div class="big" id="jam"></div><div class="chip">'+esc(e.name)+' · '+st+'</div></div>'
+ +'<div class="c"><button class="cb'+cls+'" onclick="'+onc+'"'+dis+'>'+ic(cls?IC.out:IC.in)+'<span>'+bt+'</span></button>'
+ +'<p class="mu center" style="margin:0 0 4px;font-size:13px">Jam kerja '+c.masuk+' – '+c.pulang+' · toleransi '+c.toler+' menit</p>'
+ +kartuFoto(e)
+ +'<div class="g2" style="margin-top:16px">'
+ +'<div class="tile"><span class="mu" style="font-size:12.5px">'+ic('fa-right-to-bracket')+' Masuk</span><b>'+(a?a.in:'--:--')+'</b>'
+ +(a?(a.late?'<small class="Terlambat">Telat '+fm(a.late)+'</small>':'<small class="Hadir">Tepat waktu</small>'):'<small class="mu">Belum absen</small>')
+ +'<div style="margin-top:4px">'+(a?th(a.inFoto)+loc(a.inLoc):'')+'</div></div>'
+ +'<div class="tile"><span class="mu" style="font-size:12.5px">'+ic('fa-right-from-bracket')+' Pulang</span><b>'+(a&&a.out?a.out:'--:--')+'</b>'
+ +(a&&a.out?(a.early?'<small class="Terlambat">Cepat '+fm(a.early)+'</small>':'<small class="Hadir">Sesuai jam</small>'):'<small class="mu">Belum absen</small>')
+ +'<div style="margin-top:4px">'+(a&&a.out?th(a.outFoto)+loc(a.outLoc):'')+'</div></div></div>'
+ +mini(id)+fpCard(id)+'</div>';
+}
+function vRekap(){
+ return '<div class="seg"><button class="'+(S.sub!=='b'?'on':'')+'" onclick="S.sub=\'h\';render()">Harian</button>'
+ +'<button class="'+(S.sub==='b'?'on':'')+'" onclick="S.sub=\'b\';render()">Bulanan &amp; Gaji</button></div>'
+ +(S.sub==='b'?vBulan():vHarian());
+}
+function vRiw(){
+ const id=S.user.id,p=payroll(id,S.month);
+ const rows=db.att.filter(x=>x.emp===id&&x.date.startsWith(S.month)).sort((a,b)=>b.date.localeCompare(a.date))
+ .map(a=>{const dt=new Date(a.date+'T00:00');
+   return '<div class="li"><div class="dt"><b>'+dt.getDate()+'</b><span>'+HARI[dt.getDay()]+'</span></div>'
+   +'<div class="m"><b>'+a.in+' – '+(a.out||'...')+'</b>'
+   +'<span class="mu">'+(a.late?'Telat '+fm(a.late):'Tepat waktu')+(a.early?' · Cepat '+fm(a.early):'')+'</span>'
+   +'<div style="margin-top:4px">'+th(a.inFoto)+th(a.outFoto)+'</div></div>'
+   +'<div class="r">'+tag(a.late?'Terlambat':'Hadir')+'</div></div>'}).join('');
+ return '<div class="card row" style="justify-content:space-between"><b>'+bulanLabel(S.month)+'</b>'
+ +'<input type="month" value="'+S.month+'" onchange="S.month=this.value;render()" style="width:auto;min-height:44px"></div>'
+ +'<div class="tot"><span>Estimasi gaji bersih</span><b>'+rp(p.net)+'</b>'
+ +'<span>Hadir '+p.hadir+' hari · Telat '+p.telat+'x ('+fm(p.mt)+') · Alpa '+p.alpa+'</span></div>'
+ +(rows||'<div class="em"><i class="fas fa-clock-rotate-left"></i><p>Belum ada data absen bulan ini</p></div>');
+}
+const q=v=>"'"+String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";
+const IC2={ok:'fa-circle-check',warn:'fa-triangle-exclamation',user:'fa-user-clock'};
+const PAL=['#0b4f9e','#1e6bd6','#2563eb','#3b82f6','#475569','#64748b','#0891b2','#334155'];
+const col=s=>PAL[[...String(s)].reduce((h,c)=>h+c.charCodeAt(0),0)%PAL.length];
+const isiAv=(n,f)=>String(f||'').startsWith('data:image/')?'<img src="'+esc(f)+'" alt="Foto '+esc(n)+'" onclick="showImg(this.src)">':esc(String(n).charAt(0).toUpperCase());
+const avt=(n,f)=>'<div class="av2" style="background:'+col(n)+'">'+isiAv(n,f)+'</div>';
+function kartuFoto(e){
+  return '<div class="card pf" style="margin-top:16px">'+avt(e.name,e.foto)+'<div style="flex:1;min-width:0"><b>Foto wajah</b>'
+  +'<p class="mu" style="margin:2px 0 10px;font-size:13px">'+(e.foto?'Ketuk foto untuk memperbesar.':'Belum ada foto. Tambahkan foto wajah yang jelas.')+'</p>'
+  +'<button class="b s sm" onclick="$(\'fw\').click()">'+ic('fa-camera')+' '+(e.foto?'Ganti foto':'Tambah foto')+'</button>'
+  +'<input type="file" id="fw" accept="image/*" style="display:none" onchange="simpanFoto(this)"></div></div>';
+}
+function simpanFoto(input){
+  const f=input.files[0];if(!f)return;
+  const id=S.user.id,url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{
+    const m=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=320;
+    c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,320,320);
+    URL.revokeObjectURL(url);
+    const e=db.emp.find(x=>x.id===id);if(!e)return;
+    e.foto=c.toDataURL('image/jpeg',.7);
+    save();refresh();toast('Foto tersimpan');
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);toast('File bukan gambar yang bisa dibaca')};
+  im.src=url;
+}
+function mini(id){const p=payroll(id,ymd(nowD()).slice(0,7));
+ return '<div class="sh"><span>Ringkasan bulan ini</span><span class="mu" style="font-weight:400;font-size:12.5px">'+bulanLabel(S.month)+'</span></div>'
+ +'<div class="g2"><div class="tile"><span class="mu" style="font-size:12.5px">Hadir</span><b class="Hadir">'+p.hadir+'</b></div>'
+ +'<div class="tile"><span class="mu" style="font-size:12.5px">Terlambat</span><b class="Terlambat">'+p.telat+'x</b></div>'
+ +'<div class="tile"><span class="mu" style="font-size:12.5px">Alpa</span><b class="Alpa">'+p.alpa+'</b></div>'
+ +'<div class="tile"><span class="mu" style="font-size:12.5px">Izin/Sakit/Cuti</span><b>'+p.izin+p.izinP+'</b></div></div>';
+}
+function vDash(){
+ const d=ymd(nowD());let h=0,t=0,iz=0,b=0;
+ const rows=db.emp.map(e=>{const r=statusOf(e.id,d),s=r.s;
+   if(s==='Hadir')h++;else if(s==='Terlambat'){h++;t++}
+   else if(s==='Izin'||s==='Sakit'||s==='Cuti')iz++;
+   else if(s!=='Libur')b++;
+   return{e,r}});
+ const n=db.emp.length,pc=n?Math.round(h/n*100):0,C=2*Math.PI*34;
+ const days=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push(ymd(x))}
+ const mx=Math.max(1,n);
+ const ring='<svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="34" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="9"/>'
+ +'<circle cx="44" cy="44" r="34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pc/100))+'" transform="rotate(-90 44 44)"/>'
+ +'<text x="44" y="50" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">'+pc+'%</text></svg>';
+ return '<div class="hero sm" style="padding:12px 20px 68px">'
+ +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">'
+ +'<div class="av" style="font-size:11px;letter-spacing:.4px">MP</div>'
+ +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Dasbor</b>'
+ +'<div class="sub">Mitra Pratama · Administrator</div></div>'
+ +'<button class="ib" onclick="gantiPin(false)" aria-label="Ganti PIN">'+ic('fa-key')+'</button> <button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
+ +'<div style="display:flex;align-items:center;gap:16px">'
+ +'<div style="flex:1;text-align:left"><div class="hd">Kehadiran hari ini</div>'
+ +'<div style="font-size:36px;font-weight:700;line-height:1.2">'+h+'<span style="font-size:18px;font-weight:400;opacity:.78"> / '+n+'</span></div>'
+ +'<div class="hd" id="tgl" style="margin-top:2px"></div></div>'+ring+'</div></div>'
+ +'<div class="stg"><div class="sc s1">'+ic(IC2.ok)+'<b>'+h+'</b><span>Hadir</span></div>'
+ +'<div class="sc s2">'+ic(IC2.warn)+'<b>'+t+'</b><span>Terlambat</span></div>'
+ +'<div class="sc s3">'+ic(IC.izin)+'<b>'+iz+'</b><span>Izin/Sakit/Cuti</span></div>'
+ +'<div class="sc s4">'+ic(IC2.user)+'<b>'+b+'</b><span>Belum hadir</span></div></div>'
+ +'<div class="c"><div class="card" style="margin-top:16px"><h2>7 hari terakhir</h2><div class="bars">'
+ +days.map(x=>{const c=db.att.filter(a=>a.date===x).length;
+   return '<div><i style="height:'+Math.round(c/mx*80)+'px"></i>'+c+'<br>'+HARI[new Date(x+'T00:00').getDay()]+'</div>'}).join('')
+ +'</div></div><div class="sh"><span>Pantauan hari ini</span></div>'
+ +(rows.map(({e,r})=>{const a=r.a;
+   return '<div class="li">'+avt(e.name,e.foto)+'<div class="m"><b>'+esc(e.name)+'</b>'
+   +'<span class="mu">'+(a?'Masuk '+a.in+(a.out?' · Pulang '+a.out:''):esc(e.jab||'-'))+'</span></div>'
+   +'<div class="r">'+tag(r.s)+'<div style="margin-top:4px">'+(a?th(a.inFoto):'')+'</div></div></div>'}).join('')
+   ||'<div class="em"><i class="fas fa-users"></i><p>Belum ada karyawan</p></div>')+'</div>';
+}
+function vHarian(){
+ const rows=db.emp.map(e=>{const r=statusOf(e.id,S.date),a=r.a;
+   return '<div class="li">'+avt(e.name,e.foto)+'<div class="m"><b>'+esc(e.name)+'</b>'
+   +'<span class="mu">'+(a?a.in+' – '+(a.out||'...')+(a.late?' · telat '+fm(a.late):''):'Tidak ada absen')+'</span>'
+   +'<div style="margin-top:4px">'+(a?th(a.inFoto)+th(a.outFoto)+loc(a.inLoc):'')+'</div></div>'
+   +'<div class="r">'+tag(r.s)+'</div></div>'}).join('');
+ return '<div class="card row" style="justify-content:space-between"><b>Pilih tanggal</b>'
+ +'<input type="date" value="'+S.date+'" onchange="S.date=this.value;render()" style="width:auto;min-height:44px"></div>'
+ +(rows||'<div class="em"><i class="fas fa-users"></i><p>Belum ada karyawan</p></div>');
+}
+function vBulan(){
+ const P=db.emp.map(e=>payroll(e.id,S.month)),tot=P.reduce((s,p)=>s+p.net,0);
+ return '<div class="card row" style="justify-content:space-between"><b>'+bulanLabel(S.month)+'</b>'
+ +'<input type="month" value="'+S.month+'" onchange="S.month=this.value;render()" style="width:auto;min-height:44px"></div>'
+ +'<div class="tot"><span>Total gaji bersih</span><b>'+rp(tot)+'</b>'
+ +'<div><button class="b s sm" onclick="salinCsv()" style="color:#fff;border-color:rgba(255,255,255,.5);margin-top:8px">'+ic('fa-copy')+' Salin CSV</button></div></div>'
+ +P.map(p=>'<div class="card"><div class="row" style="flex-wrap:nowrap">'+avt(p.e.name)
+ +'<div style="flex:1;min-width:0"><b>'+esc(p.e.name)+'</b><div class="mu" style="font-size:12px">'+p.W+' hari kerja</div></div>'
+ +'<b style="font-size:17px;color:var(--pr)">'+rp(p.net)+'</b></div>'
+ +'<div class="chips"><span class="Hadir">Hadir '+p.hadir+'</span><span class="Terlambat">Telat '+p.telat+'x ('+fm(p.mt)+')</span>'
+ +'<span class="Sakit">Sakit/Cuti '+p.izin+'</span><span class="Terlambat">Izin '+p.izinP+'</span><span class="Alpa">Alpa '+p.alpa+'</span></div>'
+ +'<div class="ln"><span>Gaji + tunjangan</span><span>'+rp(p.kotor)+'</span></div>'
+ +'<div class="ln"><span>Potongan telat/pulang cepat</span><span class="Alpa">-'+rp(p.potTelat)+'</span></div>'
+ +'<div class="ln"><span>Potongan alpa/izin</span><span class="Alpa">-'+rp(p.potHari)+'</span></div></div>').join('')
+ +'<p class="mu" style="font-size:12px;padding:0 4px">Hari kerja Senin–Sabtu. Sakit dan cuti tidak dipotong.</p>'
+ +'<textarea id="csv" style="display:none" rows="6"></textarea>';
+}
+function salinCsv(){
+  const L=[['Nama','Hari kerja','Hadir','Telat (x)','Menit telat','Sakit/Cuti','Izin','Alpa','Gaji+tunjangan','Potongan','Gaji bersih']];
+  db.emp.forEach(e=>{const p=payroll(e.id,S.month);L.push([e.name,p.W,p.hadir,p.telat,p.mt,p.izin,p.izinP,p.alpa,Math.round(p.kotor),Math.round(p.potTelat+p.potHari),Math.round(p.net)])});
+  const t=L.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const ta=$('csv');ta.value=t;ta.style.display='block';ta.select();
+  try{navigator.clipboard.writeText(t).then(()=>toast('CSV disalin'),()=>toast('Salin manual dari kotak'))}catch(e){toast('Salin manual dari kotak')}
+}
+function izinList(){
+ const adm=S.user.role==='admin',sc={disetujui:'Hadir',menunggu:'Izin',ditolak:'Alpa'};
+ const list=db.leave.filter(l=>adm||l.emp===S.user.id).sort((a,b)=>b.from.localeCompare(a.from));
+ return '<div class="sh"><span>Daftar izin</span><span class="mu" style="font-weight:400;font-size:12.5px">'+list.length+' pengajuan</span></div>'
+ +(list.map(l=>{const e=emp(l.emp);
+   return '<div class="li">'+avt(e.name,e.foto)+'<div class="m">'
+   +'<b>'+(adm?esc(e.name)+' · ':'')+l.type+'</b>'
+   +'<span class="mu">'+l.from+(l.to!==l.from?' → '+l.to:'')+(l.note?' · '+esc(l.note):'')+'</span>'
+   +(adm?'<div class="row" style="margin-top:8px">'
+     +(l.status==='menunggu'?'<button class="b sm" onclick="setIzin('+q(l.id)+','+q('disetujui')+')">'+ic('fa-check')+' Setujui</button>'
+       +'<button class="b sm s" onclick="setIzin('+q(l.id)+','+q('ditolak')+')">'+ic('fa-xmark')+' Tolak</button>':'')
+     +'<button class="b sm d" onclick="delIzin('+q(l.id)+')">'+ic('fa-trash')+'</button></div>':'')
+   +'</div><div class="r"><span class="tg '+sc[l.status]+'">'+l.status+'</span></div></div>'}).join('')
+   ||'<div class="em"><i class="fas fa-calendar-check"></i><p>Belum ada pengajuan izin</p></div>');
+}
+function vIzin(){
+  const adm=S.user.role==='admin',tdy=ymd(nowD());
+  return '<div class="card"><div class="chd">'+ic('fa-calendar-plus')+'<h2>'+(adm?'Catat izin karyawan':'Ajukan izin')+'</h2></div><div class="f">'
+  +(adm?'<div><label>'+ic('fa-user')+' Karyawan</label><select id="iE">'+db.emp.map(e=>'<option value="'+e.id+'">'+esc(e.name)+'</option>').join('')+'</select></div>':'')
+  +'<div><label>'+ic('fa-tag')+' Jenis</label><select id="iT"><option>Izin</option><option>Sakit</option><option>Cuti</option></select></div>'
+  +'<div><label>'+ic('fa-calendar')+' Dari</label><input type="date" id="iF" value="'+tdy+'"></div>'
+  +'<div><label>'+ic('fa-calendar')+' Sampai</label><input type="date" id="iU" value="'+tdy+'"></div></div>'
+  +'<label>'+ic('fa-pen')+' Keterangan</label><input id="iN" placeholder="Contoh: keperluan keluarga">'
+  +'<p style="margin:18px 0 0"><button class="b" onclick="addIzin()" style="width:100%">'+(adm?'Simpan (langsung disetujui)':'Kirim pengajuan')+'</button></p></div>'
+  +izinList();
+}
+function addIzin(){
+  const adm=S.user.role==='admin',f=$('iF').value,u=$('iU').value;
+  if(!f||!u||u<f)return toast('Tanggal tidak valid');
+  db.leave.push({id:uid(),emp:adm?$('iE').value:S.user.id,type:$('iT').value,from:f,to:u,note:$('iN').value,status:adm?'disetujui':'menunggu'});
+  if(!adm)kirimNotif('📝 Pengajuan izin baru\n'+emp(S.user.id).name+'\n'+$('iT').value+' · '+f+' s/d '+u+($('iN').value?'\nCatatan: '+$('iN').value:'')+'\nMenunggu persetujuan admin.');
+  save();toast('Tersimpan');render();
+}
+function setIzin(id,s){db.leave.find(l=>l.id===id).status=s;save();render()}
+function delIzin(id){db.leave=db.leave.filter(l=>l.id!==id);save();render()}
+function vEmp(){
+ const e=S.edit==='new'?{name:'',jab:'',pin:'',pokok:0,tunj:0}:db.emp.find(x=>x.id===S.edit);
+ const form=e?'<div class="card"><div class="chd">'+ic('fa-user-pen')+'<h2>'+(S.edit==='new'?'Tambah':'Ubah')+' Karyawan</h2></div><div class="f">'
+ +'<div><label>'+ic('fa-user')+' Nama</label><input id="eN" value="'+esc(e.name)+'" placeholder="Nama lengkap"></div>'
+ +'<div><label>'+ic('fa-briefcase')+' Jabatan</label><input id="eJ" value="'+esc(e.jab)+'" placeholder="Contoh: Staf"></div>'
+ +'<div><label>'+ic('fa-lock')+' PIN</label><input id="eP" value="'+esc(e.pin)+'" inputmode="numeric" placeholder="4-6 angka">'
+ +'<p class="mu" style="font-size:12px;margin:2px 0 0">Admin yang membuat PIN. Beri tahu karyawan nama dan PIN ini. Karyawan tidak bisa mengubahnya sendiri.</p>'
+ +'<p style="margin:6px 0 0"><button type="button" class="b s sm" onclick="acakPinEmp()">'+ic('fa-dice')+' Buat PIN acak</button></p></div>'
+ +'<div><label>'+ic('fa-wallet')+' Gaji pokok (Rp)</label><input id="eG" type="number" value="'+(e.pokok||0)+'" placeholder="0"></div>'
+ +'<div><label>'+ic('fa-gift')+' Tunjangan (Rp)</label><input id="eT" type="number" value="'+(e.tunj||0)+'" placeholder="0"></div></div>'
+ +'<p class="row" style="margin:18px 0 0"><button class="b" onclick="saveEmp()">'+ic('fa-floppy-disk')+' Simpan</button>'
+ +'<button class="b s" onclick="S.edit=null;render()">Batal</button></p></div>':'';
+ return form+'<div class="sh"><span>'+db.emp.length+' karyawan</span>'+(S.edit?'':'<button class="b sm" onclick="S.edit='+q('new')+';render();scrollTo(0,0)">'+ic('fa-plus')+' Tambah karyawan</button>')+'</div>'
+ +db.emp.map(x=>'<div class="li">'+avt(x.name,x.foto)+'<div class="m"><b>'+esc(x.name)+'</b>'
+ +'<span class="mu">'+esc(x.jab||'-')+' · '+rp((x.pokok||0)+(x.tunj||0))+'</span></div>'
+ +'<div class="r"><button class="b sm s" onclick="S.edit='+q(x.id)+';render();scrollTo(0,0)">'+ic('fa-pen')+' Ubah</button> '
+ +'<button class="b sm d" onclick="delEmp('+q(x.id)+')">'+ic('fa-trash')+' Hapus</button></div></div>').join('')
+ +'<button class="fab" onclick="S.edit='+q('new')+';render();scrollTo(0,0)" aria-label="Tambah karyawan">'+ic('fa-plus')+' Tambah</button>';
+}
+function saveEmp(){
+  const n=$('eN').value.trim(),pn=$('eP').value.trim();if(!n||!pn)return toast('Nama dan PIN wajib diisi');
+  if(!/^\d{4,6}$/.test(pn))return toast('PIN harus 4 sampai 6 angka');
+  const kembar=db.emp.find(x=>x.name.trim().toLowerCase()===n.toLowerCase()&&x.id!==S.edit);if(kembar)return toast('Nama sudah dipakai karyawan lain');
+  const o={name:n,jab:$('eJ').value,pin:pn,pokok:+$('eG').value||0,tunj:+$('eT').value||0};
+  if(S.edit==='new')db.emp.push({id:uid(),...o});else Object.assign(db.emp.find(x=>x.id===S.edit),o);
+  S.edit=null;save();render();
+}
+function delEmp(id){
+  if(S.confirmDel!==id){S.confirmDel=id;setTimeout(()=>{S.confirmDel=null},4000);return toast('Tekan Hapus sekali lagi untuk konfirmasi (data absen ikut terhapus)')}
+  db.emp=db.emp.filter(e=>e.id!==id);db.att=db.att.filter(a=>a.emp!==id);db.leave=db.leave.filter(l=>l.emp!==id);
+  S.confirmDel=null;save();render();
+}
+function vCfg(){
+  const c=db.cfg;
+  return '<div class="card"><div class="chd">'+ic('fa-clock')+'<h2>Jam kerja</h2></div><div class="f">'
+  +'<div><label>'+ic('fa-sun')+' Jam masuk</label><input type="time" id="cM" value="'+c.masuk+'"></div>'
+  +'<div><label>'+ic('fa-moon')+' Jam pulang</label><input type="time" id="cP" value="'+c.pulang+'"></div>'
+  +'<div><label>'+ic('fa-hourglass-half')+' Toleransi telat (menit)</label><input type="number" id="cT" value="'+c.toler+'"></div>'
+  +'<div><label>'+ic('fa-money-bill')+' Denda per menit (Rp)</label><input type="number" id="cD" value="'+c.denda+'"></div></div></div>'
+  +'<div class="card"><div class="chd">'+ic('fa-location-dot')+'<h2>Lokasi kantor</h2></div><div class="f">'
+  +'<div><label>'+ic('fa-location-dot')+' Latitude</label><input id="cLa" value="'+c.lat+'" placeholder="-6.200000"></div>'
+  +'<div><label>'+ic('fa-location-dot')+' Longitude</label><input id="cLo" value="'+c.lng+'" placeholder="106.816666"></div>'
+  +'<div><label>'+ic('fa-circle-dot')+' Radius (meter)</label><input type="number" id="cR" value="'+c.radius+'"></div></div>'
+  +'<label class="chk"><input type="checkbox" id="cW"'+(c.wajib?' checked':'')+'> Wajib berada dalam radius kantor</label>'
+  +'<label class="chk"><input type="checkbox" id="cF"'+(c.wajibFp?' checked':'')+'> Wajib sidik jari saat absen</label>'
+  +'<p style="margin:14px 0 0"><button class="b s sm" onclick="pakaiLokasi()">'+ic('fa-location-crosshairs')+' Pakai lokasi saya sekarang</button></p></div>'
+  +'<div class="card"><div class="chd">'+ic('fa-shield-halved')+'<h2>Keamanan</h2></div><label>'+ic('fa-key')+' PIN admin</label><input id="cA" value="'+esc(c.pinAdmin)+'" inputmode="numeric" style="max-width:220px">'
+  +'<p class="mu" style="font-size:12px;margin:6px 0 0">PIN awal admin '+PIN_ADMIN0+'. Ganti dengan PIN Anda sendiri.</p>'
+  +'<p class="row" style="margin:18px 0 0"><button class="b" onclick="saveCfg()">'+ic('fa-floppy-disk')+' Simpan pengaturan</button>'
+  +'<button class="b d" onclick="resetAll()">'+ic('fa-trash')+' Hapus semua data</button></p></div>';
+}
+async function pakaiLokasi(){toast('Mencari lokasi...');const p=await gps();if(!p)return toast('Lokasi tidak tersedia');$('cLa').value=p.lat;$('cLo').value=p.lng;toast('Lokasi terisi')}
+function saveCfg(){
+  Object.assign(db.cfg,{masuk:$('cM').value,pulang:$('cP').value,toler:+$('cT').value||0,denda:+$('cD').value||0,
+    lat:$('cLa').value.trim(),lng:$('cLo').value.trim(),radius:+$('cR').value||100,
+    wajib:$('cW').checked,wajibFp:$('cF').checked,pinAdmin:$('cA').value||PIN_ADMIN0});
+  save();toast('Pengaturan tersimpan');
+}
+function resetAll(){
+  if(!resetAll.c){resetAll.c=1;setTimeout(()=>resetAll.c=0,4000);return toast('Tekan lagi dalam 4 detik untuk menghapus data di SEMUA perangkat')}
+  db=seed();save();S.user=null;sesClear();render();
+}
+
+/* ===== sidik jari ===== */
+const FPK='absen_fp_v1';let FPS=false;
+const fpGet=()=>{try{return JSON.parse(localStorage.getItem(FPK))||{}}catch(e){return {}}};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function fpOk(){try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+function fpBtn(){return MODE==='k'&&FPS&&Object.keys(fpGet()).length
+  ?'<button class="fpb" onclick="loginFp()">'+ic('fa-fingerprint')+'<span>Sentuh untuk masuk</span></button>'
+   +'<p class="mu center" style="margin:4px 0 0;font-size:12.5px">atau masuk dengan nama dan PIN</p>':''}
+function offerFp(){
+  if(!FPS||!S.user||S.user.role!=='k'||fpGet()[S.user.id]||sessionStorage.getItem('fpno'))return;
+  $('md').innerHTML='<div style="text-align:center"><div class="fpb"><i class="fas fa-fingerprint"></i></div>'
+  +'<h2>Aktifkan sidik jari?</h2><p class="mu" style="font-size:13.5px">Lain kali cukup tempel jari untuk masuk dan absen, tanpa mengetik PIN.</p>'
+  +'<div class="row" style="justify-content:center;margin-top:18px"><button class="b" onclick="closeMd();fpDaftar()">Aktifkan</button>'
+  +'<button class="b s" onclick="sessionStorage.setItem(&quot;fpno&quot;,1);closeMd()">Nanti</button></div></div>';
+  $('md').style.display='flex';
+}
+let fpAuto=false;
+Promise.all([fpOk(),window.siap]).then(([v])=>{FPS=v;if(v){render();if(MODE==='k'&&!S.user&&Object.keys(fpGet()).length&&!fpAuto){fpAuto=true;loginFp(true)}}});
+async function fpDaftar(){
+  try{const e=emp(S.user.id);
+    const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Absensi Karyawan'},
+      user:{id:new TextEncoder().encode(e.id),name:e.name,displayName:e.name},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000}});
+    const m=fpGet();m[e.id]=b64(c.rawId);localStorage.setItem(FPK,JSON.stringify(m));
+    toast('Sidik jari terdaftar di perangkat ini');render();
+  }catch(err){toast(err.name==='NotAllowedError'||err.name==='SecurityError'
+    ?'Dibatalkan atau tidak diizinkan di halaman ini. Coba buka tautan aplikasi langsung di Chrome.'
+    :'Gagal mendaftarkan: '+err.message)}
+}
+async function fpVerif(ids){
+  const r=await navigator.credentials.get({publicKey:{challenge:rnd(32),
+    allowCredentials:ids.map(i=>({type:'public-key',id:unb64(i),transports:['internal']})),
+    userVerification:'required',timeout:60000}});
+  return b64(r.rawId);
+}
+async function loginFp(quiet){
+  const m=fpGet(),ids=Object.values(m);
+  if(!ids.length)return toast('Belum ada sidik jari terdaftar. Masuk dengan PIN dulu, lalu daftarkan di layar Absen');
+  try{const id=await fpVerif(ids),k=Object.keys(m).find(x=>m[x]===id);
+    if(!k||!db.emp.find(e=>e.id===k))return toast('Sidik jari tidak dikenali');
+    S.user={role:'k',id:k};S.tab='absen';render();
+  }catch(e){if(!quiet)toast('Verifikasi sidik jari gagal atau dibatalkan')}
+}
+function fpHapus(){const m=fpGet();delete m[S.user.id];localStorage.setItem(FPK,JSON.stringify(m));toast('Sidik jari dinonaktifkan');render()}
+function fpCard(id){
+  if(!FPS)return '';
+  const on=!!fpGet()[id];
+  return '<div class="card" style="margin-top:14px;margin-bottom:0"><div class="row" style="flex-wrap:nowrap">'
+  +'<div style="flex:1"><b>'+ic('fa-fingerprint')+' Sidik jari</b>'
+  +'<div class="mu" style="font-size:12.5px">'+(on?'Aktif di perangkat ini. Dipakai untuk masuk dan absen.':'Daftarkan agar bisa masuk dan absen dengan sidik jari.')+'</div></div>'
+  +(on?'<button class="b s sm" onclick="fpHapus()">Nonaktifkan</button>':'<button class="b sm" onclick="fpDaftar()">Daftarkan</button>')
+  +'</div></div>';
+}
+function render(){
+ const a=$('app');
+ if(!READY){a.innerHTML='<div class="boot">'+(FBERR?'':'<div class="spin"></div>')+'<p class="mu" style="max-width:320px">'+(FBERR?esc(FBERR):'Menghubungkan ke server...')+'</p></div>';return}
+ if(!S.user){const x=sesLoad();if(x){S.user=x;S.tab=x.role==='admin'?'dash':'absen'}}
+ if(!S.user){a.innerHTML=loginView();return}
+ const adm=S.user.role==='admin';
+ const T=adm?[['dash','Dasbor',IC.dash],['rekap','Rekap',IC.rekap],['izin','Izin',IC.izin],['emp','Karyawan',IC.emp],['cfg','Setelan',IC.cfg]]
+           :[['absen','Absen',IC.clock],['riw','Riwayat',IC.hist],['izin','Izin',IC.izin]];
+ const V={absen:vAbsen,riw:vRiw,dash:vDash,rekap:vRekap,izin:vIzin,emp:vEmp,cfg:vCfg};
+ if(!V[S.tab])S.tab=T[0][0];
+ const nm=adm?'Administrator':emp(S.user.id).name,cur=T.find(t=>t[0]===S.tab)||T[0];
+ const showTop=S.tab!=='dash' && S.tab!=='absen';
+ const topBar=showTop?'<div class="ab"><div class="av">'+isiAv(nm,adm?'':emp(S.user.id).foto)+'</div>'
+   +'<div style="flex:1;min-width:0"><b>'+cur[1]+'</b><div class="sub">'+esc(nm)+'</div></div>'
+   +(adm?'<button class="ib" onclick="gantiPin(false)" aria-label="Ganti PIN">'+ic('fa-key')+'</button> ':'')+'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>':'';
+ a.innerHTML=topBar
+ +'<div class="fi">'+(S.tab==='absen'?V.absen():S.tab==='dash'?V.dash():'<div class="c">'+V[S.tab]()+'</div>')+'</div>'
+ +'<nav class="bn">'+T.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" onclick="S.tab=\''+t[0]+'\';S.edit=null;render()">'
+   +'<span class="ic">'+ic(t[2])+'</span>'+t[1]+'</button>').join('')+'</nav>';
+ tick();
+}
+function tick(){
+ const g=$('tgl');if(g)g.textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const j=$('jam');if(j)j.textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).replace(/\./g,':');
+}
+setInterval(tick,1000);
+render();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, getDocFromServer, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC5aTYIx1QlPs0bTGAN7xciyZ1WAzPmZXY",
+  authDomain: "absensi-143d4.firebaseapp.com",
+  projectId: "absensi-143d4",
+  storageBucket: "absensi-143d4.firebasestorage.app",
+  messagingSenderId: "971529692471",
+  appId: "1:971529692471:web:0fd30c5bc1fb377f19a6b2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+window.fbToken = async () => { try { return auth.currentUser ? await auth.currentUser.getIdToken() : null; } catch (e) { return null; } };
+const fs = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+
+const KEY = { emp: x => x.id, att: x => x.emp + '_' + x.date, leave: x => x.id };
+const cfgRef = doc(fs, 'app', 'cfg');
+const str = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v)
+  ? Object.fromEntries(Object.keys(v).sort().map(n => [n, v[n]])) : v);
+let known = new Map();
+
+function local() {
+  const m = new Map();
+  for (const c in KEY) for (const x of db[c]) m.set(c + '/' + KEY[c](x), str(x));
+  m.set('app/cfg', str(db.cfg));
+  return m;
+}
+
+function sync() {
+  const now = local(), ops = [];
+  for (const [p, v] of now) if (known.get(p) !== v) ops.push([p, v]);
+  for (const p of known.keys()) if (!now.has(p)) ops.push([p, null]);
+  known = now;
+  const jobs = [];
+  for (let i = 0; i < ops.length; i += 100) {
+    const b = writeBatch(fs);
+    for (const [p, v] of ops.slice(i, i + 100)) v === null ? b.delete(doc(fs, p)) : b.set(doc(fs, p), JSON.parse(v));
+    jobs.push(b.commit());
+  }
+  const all = Promise.all(jobs);
+  all.catch(e => { console.error(e); toast('Gagal menyimpan ke server: ' + e.code); });
+  return all;
+}
+
+function gagal(e) {
+  console.error(e);
+  FBERR = e.code === 'permission-denied' && auth.currentUser
+    ? 'Perangkat ini belum terdaftar. Kirim kode ini ke admin: ' + auth.currentUser.uid
+    : 'Gagal tersambung ke Firebase (' + (e.code || e.message) + '). Periksa Authentication, Firestore, dan Rules di Firebase Console.';
+  READY = false; render();
+}
+
+const got = new Set();
+function terima(nama, ubah, adaCfg) {
+  const sebelum = str([db.cfg, ...Object.keys(KEY).map(c => [...db[c]].sort((a, b) => KEY[c](a).localeCompare(KEY[c](b))))]);
+  ubah();
+  got.add(nama);
+  if (adaCfg === false) return;
+  if (!READY) {
+    if (got.size === 4 && known.has('app/cfg')) { READY = true; FBERR = ''; render(); siapOK(); }
+    return;
+  }
+  const sesudah = str([db.cfg, ...Object.keys(KEY).map(c => [...db[c]].sort((a, b) => KEY[c](a).localeCompare(KEY[c](b))))]);
+  if (sebelum !== sesudah) refresh();
+}
+
+async function mulaiFirebase() {
+  await auth.authStateReady();
+  if (!auth.currentUser) await signInAnonymously(auth);
+
+  let server = null;
+  try { server = await getDocFromServer(cfgRef); } catch (e) { if (e.code !== 'unavailable') throw e; }
+  if (server && !server.exists()) {
+    await sync();
+    try { localStorage.removeItem(K); } catch (e) {}
+  }
+
+  for (const c in KEY) onSnapshot(collection(fs, c), snap => terima(c, () => {
+    for (const p of [...known.keys()]) if (p.startsWith(c + '/')) known.delete(p);
+    db[c] = snap.docs.map(d => d.data());
+    for (const x of db[c]) known.set(c + '/' + KEY[c](x), str(x));
+  }), gagal);
+
+  onSnapshot(cfgRef, snap => terima('cfg', () => {
+    if (!snap.exists()) return;
+    db.cfg = snap.data();
+    known.set('app/cfg', str(db.cfg));
+  }), gagal);
+
+  window.fbSync = sync;
+}
+
+mulaiFirebase().catch(gagal);
+</script>
+</body></html>
