@@ -1,0 +1,37 @@
+{
+  "//": "UNTUK KARYAWAN",
+  "id": "./",
+  "name": "Absensi Karyawan · Mitra Pratama",
+  "short_name": "Absensi",
+  "description": "Absen masuk dan pulang dengan selfie dan lokasi, rekap kehadiran, izin, dan gaji karyawan.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#eef2f8",
+  "theme_color": "#0b4f9e",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
