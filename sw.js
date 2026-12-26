@@ -1,7 +1,7 @@
 // ================= UNTUK KARYAWAN =================
 /* Service worker - Absensi Karyawan
    Naikkan VERSI setiap kali index.html diubah agar pengguna mendapat versi terbaru. */
-const VERSI = 'absensi-v7-' + self.registration.scope;   // unik per folder, aman bila admin & karyawan satu domain
+const VERSI = 'absensi-v8-' + self.registration.scope;   // unik per folder, aman bila admin & karyawan satu domain
 const SHELL = ['./', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png'];
 
